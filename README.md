@@ -7,7 +7,7 @@
 DevProof turns GitHub activity into an objective, evidence-based report — for two different audiences:
 
 1. **Individual candidate reports** (recruiters/job seekers): point it at any public repo and get an AI-generated engineering readiness report grounded in real evidence, not vibes. Also includes a "Verify a Resume Against GitHub" check that cross-references resume claims against real GitHub activity.
-2. **Team/org analysis** (engineering managers, new as of 2026-07-30): point it at a whole GitHub organization and get an honest picture of the team's contribution patterns and code quality — not just commit counts, actual code analysis, aggregated across every repo in the org.
+2. **Team/org analysis** (engineering managers): point it at a whole GitHub organization and get an honest picture of the team's contribution patterns and code quality — not just commit counts, actual code analysis, aggregated across every repo in the org.
 
 ## What it does
 
