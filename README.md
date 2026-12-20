@@ -25,6 +25,40 @@ DevProof turns GitHub activity into an objective, evidence-based report — for 
 - `GET /organizations/{org_name}/engineering-report` — goes beyond commit counts: for the org's top 10 contributors by commits, reuses the existing single-repo AI analysis pipeline on the repos they meaningfully contributed to (≥5 commits, deduplicated across contributors, capped at ~15 unique repos per request to bound cost/latency) and aggregates each contributor's own documentation/testing/DevOps/security/project-maturity/code-quality scores, an overall engineering score, evidence-based strengths/weaknesses, rule-based risk flags, and a summary. Never invents a score - a contributor with no analyzed repos in a given run gets explicit `null` scores and a note, not a fabricated number.
 - **Team Analysis page** (frontend): enter a GitHub organization → contributor leaderboard (rank, commits, engineering score, quality score, type safety, documentation, testing) → click any contributor for their full detailed report (category scores, strengths/weaknesses, risk flags, repositories analyzed).
 
+## Architecture and trade-offs
+
+Evidence goes in. A fixed report schema comes out. The model does not invent a
+score: a contributor with no analyzed repos in that run gets `null` and a note.
+
+Rejected alternative: scoring from commit counts, or from the README alone. Commit
+counts are still shown for the organization leaderboard. The engineering score
+comes from the same source-backed pipeline used for a single repo.
+
+Known limits, already enforced in the org report:
+
+- GitHub sign-in is required.
+- Source is sampled, not the whole tree of every repo.
+- The org report analyzes the top 10 contributors by commits.
+- Repos are capped at about 15 unique repositories per request.
+
+### macOS and Linux
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn backend.app.main:app --reload --port 8002
+```
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The PowerShell steps below are the same setup.
+
 ## Tech stack
 
 - **Backend:** Python, FastAPI, Postgres
